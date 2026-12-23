@@ -27,9 +27,10 @@ export function RhythmPanel({ beats }: { beats: Beat[] }) {
     </div>
     {rows.length > 0 && <div>
       <h2 className="text-sm font-semibold">经典游戏待机参考</h2>
-      <p className="text-muted-foreground text-xs">字母代表不同的图，色块宽度和上面同一比例。仅供对照，不会改动你的动画。</p>
+      <p className="text-muted-foreground text-xs">字母代表不同的图，色块宽度和上面同一比例。仅供对照，不会改动你的动画。查到的原作数据大多每拍等长，靠往返顺序和图的数量产生起伏；两端长停目前只在爱好者的移植数据里见到。</p>
       <ul className="mt-2 space-y-3">{rows.map(row => <li key={row.name} className="text-xs" data-testid="reference">
         <div className="font-medium">{row.name}</div>
+        <div className="text-muted-foreground">{row.game} · {row.character}</div>
         <p className="my-0.5 font-mono break-words">{row.pattern.join("→")}</p>
         <Strip beats={row.pattern.map((name, i) => ({ letter: name || letter(i), ms: row.steps_ms[i] }))} longest={longest} />
         <p className="text-muted-foreground mt-0.5">每拍 {range(row.steps_ms)}（约 {[...new Set([Math.min(...row.steps_ms), Math.max(...row.steps_ms)].map(ms => Math.round(ms / GAME_FRAME)))].join("–")} 游戏帧）
