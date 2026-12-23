@@ -28,4 +28,6 @@ export interface Clip {
   durations: number[];
   /** The original frames first, repaired copies after them. */
   cels: Cel[];
+  /** What the program that wrote the project noted about the clip; kept as it is, so it can recognise the result. */
+  source?: object;
 }

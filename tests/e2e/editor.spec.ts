@@ -147,7 +147,7 @@ test("play, errors, and the demos", async ({ page }) => {
 test("inside Rift Frame: load, edit, give back", async ({ page, baseURL }) => {
   const zip = zipSync({
     ...Object.fromEntries(frames.map((data, i) => [`cels/${i}.png`, data])),
-    "beatcel.json": strToU8(JSON.stringify({ schema: "beatcel.project/1", name: "idle", loop: true, durations: [42, 41, 42, 42, 41, 42],
+    "beatcel.json": strToU8(JSON.stringify({ schema: "beatcel.project/1", source: { render: "r1", size: 128 }, name: "idle", loop: true, durations: [42, 41, 42, 42, 41, 42],
       cels: frames.map((_, i) => ({ path: `cels/${i}.png`, origin: i, edited: false })), steps: [{ cel: 0, ms: 83 }, { cel: 2, ms: 84 }] })),
   });
   await page.route("**/host.html", route => route.fulfill({ contentType: "text/html; charset=utf-8", body: `<iframe src="./#host=h3studio" style="width:1200px;height:680px"></iframe>
@@ -168,5 +168,6 @@ test("inside Rift Frame: load, edit, give back", async ({ page, baseURL }) => {
     return { ...row, zip: [...new Uint8Array(row.zip)] };
   });
   expect(result).toMatchObject({ type: "result", protocol: "h3studio.cadence/1", job_id: "j1" });
-  expect(JSON.parse(strFromU8(unzipSync(new Uint8Array(result.zip))["beatcel.json"])).steps).toEqual([{ cel: 0, ms: 83 }, { cel: 2, ms: 84 }, { cel: 2, ms: 84 }]);
+  expect(JSON.parse(strFromU8(unzipSync(new Uint8Array(result.zip))["beatcel.json"]))).toMatchObject({
+    source: { render: "r1", size: 128 }, steps: [{ cel: 0, ms: 83 }, { cel: 2, ms: 84 }, { cel: 2, ms: 84 }] });
 });

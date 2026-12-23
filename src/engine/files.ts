@@ -147,7 +147,7 @@ async function openManifest(files: Picked[], manifest: Picked, progress: Progres
 }
 
 async function openProject(files: Picked[], file: Picked, progress: Progress): Promise<Opened> {
-  const data = json(file) as { name?: unknown; loop?: unknown; durations?: unknown; cels?: unknown; steps?: unknown };
+  const data = json(file) as { name?: unknown; loop?: unknown; durations?: unknown; cels?: unknown; steps?: unknown; source?: unknown };
   const cels = data.cels as { path: string; origin: number; edited: boolean }[], steps = data.steps as { cel: number; ms: number }[];
   const bad = () => new Error("工程文件内容不完整或已损坏。");
   if (!Array.isArray(data.durations) || !data.durations.length || !Array.isArray(cels) || !Array.isArray(steps) || !steps.length || steps.length > MAX_STEPS) throw bad();
@@ -157,6 +157,7 @@ async function openProject(files: Picked[], file: Picked, progress: Progress): P
   if (!steps.every(step => Number.isInteger(step?.cel) && step.cel >= 0 && step.cel < cels.length && Number.isInteger(step.ms) && step.ms > 0)) throw bad();
   const pictures = await readAll(cels.map(cel => { const found = files.find(row => row.path === cel.path); if (!found) throw bad(); return found; }), progress);
   return { clip: checked({ name: String(data.name ?? "动画"), loop: data.loop !== false, durations: data.durations as number[],
+    ...(data.source && typeof data.source === "object" ? { source: data.source } : {}),
     cels: pictures.map((raster, i) => ({ raster, origin: cels[i].origin, edited: i >= count })) }), steps: toSteps(steps.map(({ cel, ms }) => ({ cel, ms }))) };
 }
 
@@ -235,7 +236,7 @@ export function projectZip(clip: Clip, steps: Step[]) {
     return { path, origin: clip.cels[cel].origin, edited: clip.cels[cel].edited };
   });
   return zip({ ...files, "beatcel.json": strToU8(JSON.stringify({ schema: PROJECT, name: clip.name, loop: clip.loop,
-    durations: clip.durations, cels, steps: steps.map(step => ({ cel: place.get(step.cel), ms: step.ms })) }, null, 2) + "\n") });
+    durations: clip.durations, ...(clip.source && { source: clip.source }), cels, steps: steps.map(step => ({ cel: place.get(step.cel), ms: step.ms })) }, null, 2) + "\n") });
 }
 
 export async function webpBytes(clip: Clip, steps: Step[]) {

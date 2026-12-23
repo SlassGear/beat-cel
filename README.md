@@ -1,3 +1,5 @@
+<img src="brand/sg-06-cart-64.png" width="64" height="64" alt="SG-06 Beat Cel">
+
 # SG-06 Beat Cel（像素动画节拍台）
 
 在浏览器里给像素动画抽帧、复制帧、调整停留时间，让平滑的动画有传统像素动画的停顿感。素材不上传。属于 [SlassGear](https://slassgear.com) 工具集。
