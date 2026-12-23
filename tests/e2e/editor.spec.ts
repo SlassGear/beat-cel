@@ -185,3 +185,19 @@ test("inside Rift Frame: load, edit, give back", async ({ page, baseURL }) => {
   expect(JSON.parse(strFromU8(unzipSync(new Uint8Array(result.zip))["beatcel.json"]))).toMatchObject({
     source: { render: "r1", size: 128 }, steps: [{ cel: 0, ms: 83 }, { cel: 2, ms: 84 }, { cel: 2, ms: 84 }] });
 });
+
+test("播放时顶栏卡带停住，暂停后恢复", async ({ page }) => {
+  // Without a GPU an endless SVG loop takes CPU time from playback.
+  const loops = () => page.evaluate(() => document.getAnimations().filter((animation) => {
+    const effect = animation.effect as KeyframeEffect | null;
+    return effect?.getTiming().iterations === Infinity && !!effect.target?.closest(".sgvi");
+  }).length);
+  await page.goto("./");
+  await expect.poll(loops).toBeGreaterThan(0);
+  await page.getByRole("button", { name: /挥斩/ }).first().click();
+  await page.getByRole("button", { name: "播放", exact: true }).click();
+  await expect(page.getByRole("button", { name: "暂停", exact: true })).toBeVisible();
+  await expect.poll(loops).toBe(0);
+  await page.getByRole("button", { name: "暂停", exact: true }).click();
+  await expect.poll(loops).toBeGreaterThan(0);
+});

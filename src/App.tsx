@@ -260,7 +260,7 @@ export default function App() {
     <header className="flex flex-wrap items-center gap-2 border-b px-3 py-2">
       <h1 className="sr-only">Beat Cel — 像素动画节拍台</h1>
       <button type="button" onClick={() => setAbout(true)} aria-label="关于 SG-06 Beat Cel" title="关于 SG-06 Beat Cel" className="sg-host focus-visible:outline-ring mr-3 inline-flex items-center gap-2 rounded-md focus-visible:outline-2">
-        <UnitLockup />
+        <UnitLockup still={playing || !!busy} />
         <span className="text-muted-foreground rounded border px-1.5 py-0.5 font-mono text-[10px] leading-none">[SG-06]</span>
       </button>
       {docked ? <span className="rounded border border-cyan-500 px-2 py-0.5 font-mono text-xs text-cyan-600 dark:text-cyan-300">DOCKED · SG-01{job?.label && ` · ${job.label}`}</span> : clip && choose}
