@@ -144,6 +144,20 @@ test("play, errors, and the demos", async ({ page }) => {
   await expect(page.getByRole("button", { name: "播放" })).toBeVisible({ timeout: 8000 });
 });
 
+test("the [SG-06] badge opens the nameplate", async ({ page }) => {
+  await page.goto("./");
+  const badge = page.getByRole("button", { name: "关于 SG-06 Beat Cel" });
+  await expect(badge.getByRole("img", { name: "Beat Cel" })).toBeVisible();
+  await badge.click();
+  const about = page.getByRole("dialog", { name: /SG-06 Beat Cel/ });
+  await expect(about.getByRole("img", { name: /^SG-06 Beat Cel/ })).toBeVisible();
+  // The machine draws itself once the nameplate has loaded.
+  await expect(about.locator(".sg-mech path").first()).toBeAttached();
+  await expect(about.getByRole("link", { name: /SG-0/ })).toHaveCount(6);
+  await page.keyboard.press("Escape");
+  await expect(about).toBeHidden();
+});
+
 test("inside Rift Frame: load, edit, give back", async ({ page, baseURL }) => {
   const zip = zipSync({
     ...Object.fromEntries(frames.map((data, i) => [`cels/${i}.png`, data])),

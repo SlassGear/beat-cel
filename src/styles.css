@@ -48,19 +48,6 @@
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
-
-  /* SlassGear cartridge pixel palette */
-  --cart-outline: #11141a;
-  --cart-shell: #2c3340;
-  --cart-bevel: #525d73;
-  --cart-glass: #14171d;
-  --cart-glint: #343d4d;
-  --cart-steel: #8693a8;
-  --cart-pin: #d4a13e;
-  --cart-cyan: #22d3ee;
-  --cart-cyan-dim: #124856;
-  --cart-matte: #0891b2;
-  --cart-check: #38bdf8;
 }
 
 .dark {
@@ -82,18 +69,6 @@
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
-
-  --cart-outline: #0b0d11;
-  --cart-shell: #252a34;
-  --cart-bevel: #485266;
-  --cart-glass: #14171d;
-  --cart-glint: #343d4d;
-  --cart-steel: #7a869a;
-  --cart-pin: #d4a13e;
-  --cart-cyan: #22d3ee;
-  --cart-cyan-dim: #124856;
-  --cart-matte: #0891b2;
-  --cart-check: #38bdf8;
 }
 
 /* Optional SlassGear dark theme (#14171D + #252A34 + #22D3EE). */

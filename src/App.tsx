@@ -5,6 +5,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
+import { AboutDialog } from "@/components/about-dialog";
 import { CelView } from "@/components/cel-view";
 import { Painter } from "@/components/painter";
 import { RhythmPanel } from "@/components/rhythm-panel";
@@ -16,6 +17,7 @@ import type { Clip, Raster, Step } from "@/engine/types";
 import { connectHost, hostRequested, TOOL, type LoadMessage } from "@/lib/host";
 import { download, readDrop, readFiles } from "@/lib/files";
 import { cn } from "@/lib/utils";
+import { UnitLockup } from "@/slassgear-vi";
 
 interface History { past: Step[][]; steps: Step[]; future: Step[][] }
 const backgrounds = [["checker", "棋盘"], ["dark", "深色"], ["light", "浅色"], ["green", "草地"]] as const;
@@ -55,6 +57,7 @@ export default function App() {
   const [msText, setMsText] = useState<string>();
   const [dark, setDark] = useState(() => localStorage.getItem(themeKey) !== "light");
   const [width, setWidth] = useState(900);
+  const [about, setAbout] = useState(false);
   const files = useRef<HTMLInputElement>(null), folder = useRef<HTMLInputElement>(null), importing = useRef(0);
   const steps = resizing ?? history.steps;
   const length = total(steps), sourceLength = useMemo(() => clip?.durations.reduce((a, b) => a + b, 0) ?? 0, [clip]);
@@ -255,8 +258,11 @@ export default function App() {
     <input ref={files} type="file" multiple hidden accept=".png,.webp,.gif,.zip,.json,.beatcel" data-testid="files" onChange={event => { void open(readFiles(event.target.files!)); event.target.value = ""; }} />
     <input ref={folder} type="file" hidden data-testid="folder" {...{ webkitdirectory: "" }} onChange={event => { void open(readFiles(event.target.files!)); event.target.value = ""; }} />
     <header className="flex flex-wrap items-center gap-2 border-b px-3 py-2">
-      <img src="./favicon.svg" alt="" className="pixelated size-8" />
-      <div className="mr-3 leading-tight"><h1 className="text-sm font-bold">Beat Cel <span className="text-muted-foreground font-mono text-xs font-normal">SG-06</span></h1><p className="text-muted-foreground text-xs">像素动画节拍台</p></div>
+      <h1 className="sr-only">Beat Cel — 像素动画节拍台</h1>
+      <button type="button" onClick={() => setAbout(true)} aria-label="关于 SG-06 Beat Cel" title="关于 SG-06 Beat Cel" className="sg-host focus-visible:outline-ring mr-3 inline-flex items-center gap-2 rounded-md focus-visible:outline-2">
+        <UnitLockup />
+        <span className="text-muted-foreground rounded border px-1.5 py-0.5 font-mono text-[10px] leading-none">[SG-06]</span>
+      </button>
       {docked ? <span className="rounded border border-cyan-500 px-2 py-0.5 font-mono text-xs text-cyan-600 dark:text-cyan-300">DOCKED · SG-01{job?.label && ` · ${job.label}`}</span> : clip && choose}
       <span className="ml-auto flex items-center gap-2">
         {clip && <>
@@ -344,5 +350,6 @@ export default function App() {
         </div>
       </div>
     </main>}
+    <AboutDialog open={about} onOpenChange={setAbout} />
   </div>;
 }
