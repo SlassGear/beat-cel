@@ -24,7 +24,7 @@ export function AboutDialog({ open, onOpenChange }: { open: boolean; onOpenChang
         <div className="space-y-2.5 text-xs leading-relaxed">
           <p>抽掉多余的帧，让关键姿势停得更久，做出传统像素动画的节奏。只用已有的帧，不生成新画面。</p>
           <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-muted-foreground">
-            <span className="rounded border px-1.5 py-0.5">MIT · Offline-First</span>
+            <span className="rounded border px-1.5 py-0.5">Free EULA · Offline-First</span>
             <span className="rounded border px-1.5 py-0.5">Pure Web</span>
           </div>
         </div>

@@ -32,4 +32,10 @@ Browser-local timing editor for pixel animation: drop frames, repeat frames, cha
 
 Rift Frame 用 `#host=h3studio` 打开这个页面，通过 `h3studio.cadence/1` 协议传入动画并取回结果。消息格式写在 `src/lib/host.ts`。
 
-开发与发布见 [CONTRIBUTING.md](CONTRIBUTING.md)，第三方组件见 [THIRD_PARTY.md](THIRD_PARTY.md)。代码以 [MIT](LICENSE) 许可发布。
+开发与发布见 [CONTRIBUTING.md](CONTRIBUTING.md)，第三方组件见 [THIRD_PARTY.md](THIRD_PARTY.md)。
+
+## 许可 / License
+
+个人和商业使用均免费，禁止二次分发、镜像搬运、重新打包和倒卖，条款见 [SlassGear EULA](LICENSE)。自 v0.2.1 起适用；v0.2.0 及更早版本已按 MIT 发布，仍按 MIT 授权。
+
+Free for personal and commercial use; redistribution, mirroring, repackaging and resale are not allowed. See the [SlassGear EULA](LICENSE). It applies from v0.2.1; versions up to v0.2.0 were released under MIT and stay under MIT.
