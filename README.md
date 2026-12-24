@@ -1,10 +1,19 @@
-<img src="brand/sg-06-cart-64.png" width="64" height="64" alt="SG-06 Beat Cel">
+<p align="center">
+  <img src="brand/sg-06-cart-256.png" width="128" height="128" alt="SG-06 Beat Cel cartridge" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="brand/sg-06-unit-256.png" width="128" height="128" alt="SG-06 Beat Cel unit" />
+</p>
 
 # SG-06 Beat Cel（像素动画节拍台）
 
 在浏览器里给像素动画抽帧、复制帧、调整停留时间，让平滑的动画有传统像素动画的停顿感。素材不上传。属于 [SlassGear](https://slassgear.com) 工具集。
 
 Browser-local timing editor for pixel animation: drop frames, repeat frames, change how long each one stays, and repair a few pixels. It only reuses the frames you have; it never draws new in-betweens.
+
+<p align="center">
+  <img src="docs/screenshots/editor.png" alt="时间轴编辑器：上排原帧，下排结果" width="49%" />
+  <img src="docs/screenshots/about.png" alt="SG-06 Beat Cel 机体铭牌" width="49%" />
+</p>
 
 ## 能做什么
 

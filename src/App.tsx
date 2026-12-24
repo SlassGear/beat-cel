@@ -17,7 +17,7 @@ import type { Clip, Raster, Step } from "@/engine/types";
 import { connectHost, hostRequested, TOOL, type LoadMessage } from "@/lib/host";
 import { download, readDrop, readFiles } from "@/lib/files";
 import { cn } from "@/lib/utils";
-import { UnitLockup } from "@/slassgear-vi";
+import { UnitLoading, UnitLockup } from "@/slassgear-vi";
 
 interface History { past: Step[][]; steps: Step[]; future: Step[][] }
 const backgrounds = [["checker", "棋盘"], ["dark", "深色"], ["light", "浅色"], ["green", "草地"]] as const;
@@ -281,9 +281,12 @@ export default function App() {
         <Button size="icon-sm" variant="ghost" aria-label={dark ? "浅色界面" : "深色界面"} onClick={() => setDark(!dark)}>{dark ? <SunIcon /> : <MoonIcon />}</Button>
       </span>
     </header>
-    {(busy || notice) && <p role={notice?.bad && !busy ? "alert" : "status"} className={cn("border-b px-3 py-1.5 text-xs", notice?.bad && !busy && "text-destructive")}>{busy ?? notice?.text}</p>}
+    {notice && !busy && <p role={notice.bad ? "alert" : "status"} className={cn("border-b px-3 py-1.5 text-xs", notice.bad && "text-destructive")}>{notice.text}</p>}
+    {busy && <div role="status" data-testid="working" className="bg-card/95 text-card-foreground animate-in fade-in fill-mode-backwards fixed right-4 bottom-4 z-50 flex items-center gap-3 rounded-md border border-[#f472b6]/45 p-3 text-xs font-medium shadow-lg delay-150">
+      <span className="shrink-0 rounded border border-[#323946] bg-[#14171d] p-1"><UnitLoading size={72} once /></span>{busy}
+    </div>}
 
-    {!clip && docked ? <main className="text-muted-foreground flex flex-1 items-center justify-center p-6 text-sm">{host ? "正在等 Rift Frame 发来动画…" : "请从 Rift Frame 打开这个窗口。"}</main> : !clip ? <main className="flex flex-1 items-center justify-center p-6"><div className="max-w-lg space-y-4 text-center">
+    {!clip && docked ? <main className="text-muted-foreground flex flex-1 flex-col items-center justify-center gap-4 p-6 text-sm"><UnitLoading error={!host} />{host ? "正在等 Rift Frame 发来动画…" : "请从 Rift Frame 打开这个窗口。"}</main> : !clip ? <main className="flex flex-1 items-center justify-center p-6"><div className="max-w-lg space-y-4 text-center">
       <h2 className="text-xl font-semibold">让动画一顿一顿地动起来</h2>
       <p className="text-muted-foreground text-sm">抽掉多余的帧，让关键姿势停得更久，做出传统像素动画的节奏。只用你已有的帧，不生成新画面；素材只在浏览器里处理，不上传。</p>
       <div className="flex flex-wrap items-center justify-center gap-2">{choose}</div>

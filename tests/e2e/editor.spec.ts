@@ -158,6 +158,24 @@ test("the [SG-06] badge opens the nameplate", async ({ page }) => {
   await expect(about).toBeHidden();
 });
 
+test("the cartridge loads while a clip is read, and pops up without a host", async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>(resolve => { release = resolve; });
+  await page.route("**/*.beatcel", async route => { await held; await route.continue(); });
+  await page.goto("/");
+  await page.getByRole("button", { name: "骑士行走" }).click();
+  const working = page.getByTestId("working");
+  await expect(working).toContainText("正在读取");
+  await expect(working.locator(".sg-loading")).toBeVisible();
+  release();
+  await expect(page.getByTestId("result-info")).toBeVisible();
+  await expect(working).toHaveCount(0);
+  await page.goto("about:blank");
+  await page.goto("/#host=h3studio");
+  await expect(page.getByText("请从 Rift Frame 打开这个窗口。")).toBeVisible();
+  await expect(page.locator(".sg-loading.is-error")).toBeVisible();
+});
+
 test("inside Rift Frame: load, edit, give back", async ({ page, baseURL }) => {
   const zip = zipSync({
     ...Object.fromEntries(frames.map((data, i) => [`cels/${i}.png`, data])),
