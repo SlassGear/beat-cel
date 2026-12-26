@@ -1,6 +1,6 @@
 {
   "name": "beat-cel",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "private": true,
   "description": "像素动画节拍台 — browser-local frame timing editor for pixel animation",
   "type": "module",
