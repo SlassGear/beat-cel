@@ -4,7 +4,7 @@
   "private": true,
   "description": "像素动画节拍台 — browser-local frame timing editor for pixel animation",
   "type": "module",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "FSL-1.1-MIT",
   "packageManager": "pnpm@11.5.3",
   "engines": {
     "node": ">=24 <25"

@@ -153,6 +153,7 @@ test("the [SG-06] badge opens the nameplate", async ({ page }) => {
   await expect(about.getByRole("img", { name: /^SG-06 Beat Cel/ })).toBeVisible();
   // The machine draws itself once the nameplate has loaded.
   await expect(about.locator(".sg-mech path").first()).toBeAttached();
+  await expect(about).toContainText("FSL-1.1-MIT · Offline-First");
   await expect(about.getByRole("link", { name: /SG-0/ })).toHaveCount(6);
   await page.keyboard.press("Escape");
   await expect(about).toBeHidden();

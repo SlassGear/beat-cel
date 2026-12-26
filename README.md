@@ -45,6 +45,6 @@ Rift Frame 用 `#host=h3studio` 打开这个页面，通过 `h3studio.cadence/1`
 
 ## 许可 / License
 
-个人和商业使用均免费，禁止二次分发、镜像搬运、重新打包和倒卖，条款见 [SlassGear EULA](LICENSE)。自 v0.2.1 起适用；v0.2.0 及更早版本已按 MIT 发布，仍按 MIT 授权。
+本软件自 v0.2.2 起采用 **[`FSL-1.1-MIT`](LICENSE)**（功能源许可，2 年后自动转 MIT），以英文许可正文为准。个人、独立团队和公司都可以免费使用，包括商用；保留版权和许可声明即可免费转发。每个版本发布后 2 年内，禁止收费倒卖、套壳竞品和收费托管；满 2 年后该版本自动转为 MIT。SlassGear 对你的产出不主张任何权利；第三方组件各按 [THIRD_PARTY.md](THIRD_PARTY.md) 所列的原许可。v0.2.1 按随附的 SlassGear EULA，v0.2.0 及更早版本仍按 MIT 授权。
 
-Free for personal and commercial use; redistribution, mirroring, repackaging and resale are not allowed. See the [SlassGear EULA](LICENSE). It applies from v0.2.1; versions up to v0.2.0 were released under MIT and stay under MIT.
+From v0.2.2, Beat Cel is licensed under the **[Functional Source License, Version 1.1, MIT Future License (`FSL-1.1-MIT`)](LICENSE)**. It is free for personal and commercial use, and free copies may be passed on with the copyright notice and the license. For 2 years from each version's release, you may not sell it, repackage or rebrand it as a competing commercial product, or offer it as a paid hosted service; after that the version becomes available under MIT. SlassGear claims no rights over what you create. Third-party components keep their own licenses, listed in [THIRD_PARTY.md](THIRD_PARTY.md). v0.2.1 keeps the SlassGear EULA it shipped with; v0.2.0 and earlier stay under MIT.
