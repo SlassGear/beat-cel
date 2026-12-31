@@ -17,7 +17,7 @@ import type { Clip, Raster, Step } from "@/engine/types";
 import { connectHost, hostRequested, TOOL, type LoadMessage } from "@/lib/host";
 import { download, readDrop, readFiles } from "@/lib/files";
 import { cn } from "@/lib/utils";
-import { UnitLoading, UnitLockup } from "@/slassgear-vi";
+import { UnitLoading, UnitLockup } from "slassgear-vi/sg-06";
 
 interface History { past: Step[][]; steps: Step[]; future: Step[][] }
 const backgrounds = [["checker", "棋盘"], ["dark", "深色"], ["light", "浅色"], ["green", "草地"]] as const;
